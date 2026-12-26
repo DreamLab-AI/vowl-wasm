@@ -19,6 +19,8 @@ a re-export of the [`ontomark-ngg1`](https://crates.io/crates/ontomark-ngg1) cra
 NGG1 specification, constants and codec; this crate holds no format constants of
 its own. The JavaScript API is unchanged.
 
+**Choose the integration that fits your viewer.** Use the JavaScript API to inspect typed nodes and edges, run the force layout in a worker and read positions directly from memory for repeated frames. Enable NGG1 support to exchange binary graphs with other clients.
+
 ## Attribution
 
 This is a **clean-room Rust reimplementation** of the **VOWL** visual notation
