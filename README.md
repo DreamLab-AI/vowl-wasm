@@ -19,6 +19,12 @@ a re-export of the [`ontomark-ngg1`](https://crates.io/crates/ontomark-ngg1) cra
 NGG1 specification, constants and codec; this crate holds no format constants of
 its own. The JavaScript API is unchanged.
 
+## Tune a crowded graph
+
+If nodes overlap, try a small positive `collideRadius` in `NggExplorer.setParam`. If whole disconnected groups drift out of view, try `componentGravity` instead. Change one control at a time and compare the same graph at the same tick count. Both forces default to zero in [0.4.0](CHANGELOG.md).
+
+A missing edge calls for a different check. Inspect the input graph and its identifiers before adjusting the layout. [WasmVOWL](https://github.com/DreamLab-AI/WasmVOWL) illustrates where a viewer takes over camera framing and rendering.
+
 ## Attribution
 
 This is a **clean-room Rust reimplementation** of the **VOWL** visual notation
