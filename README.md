@@ -1,29 +1,20 @@
+<div align="center">
+
 # vowl-wasm
+
+### High-performance VOWL ontology graph & force-layout engine in Rust/WebAssembly
 
 [![crates.io](https://img.shields.io/crates/v/vowl-wasm.svg)](https://crates.io/crates/vowl-wasm)
 [![docs.rs](https://docs.rs/vowl-wasm/badge.svg)](https://docs.rs/vowl-wasm)
 [![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-An ontology visualisation engine in Rust, compiled to WebAssembly.
+[Install](#install) · [Rust usage](#rust-usage) · [JS usage](#javascript-usage) · [Public API](#public-api) · [Features](#features) · [VisionFlow](#where-vowl-wasm-sits-in-visionflow)
 
-It turns an OWL ontology into something a browser can draw: parse the ontology,
-build a typed graph from it, settle that graph with a force-directed layout, and
-hand the result to JavaScript — either as structured data, or as a pointer into
-WASM linear memory that a rendering worker reads without copying.
+</div>
 
-<!-- lands with ontomark step 5 -->
-This crate renders; it does not own any ontology format. With the `ngg1`
-feature, `vowl_wasm::ngg1` and `NggExplorer` read NGG1 binary graph tiers through
-a re-export of the [`ontomark-ngg1`](https://crates.io/crates/ontomark-ngg1) crate from
-[ontomark](https://github.com/DreamLab-AI/ontomark). ontomark is the single owner of the
-NGG1 specification, constants and codec; this crate holds no format constants of
-its own. The JavaScript API is unchanged.
+An ontology visualisation and force-layout engine in Rust, compiled to WebAssembly (`v0.4.0`). It parses OWL/JSON ontologies or decodes `NGG1` binary tiers, settles the graph with a Barnes-Hut / CSR force simulation (including optional disc collision avoidance and component gravity), and exposes node positions either as structured `Float32Array` slices or as a zero-copy pointer into WASM linear memory.
 
-## Tune a crowded graph
-
-If nodes overlap, try a small positive `collideRadius` in `NggExplorer.setParam`. If whole disconnected groups drift out of view, try `componentGravity` instead. Change one control at a time and compare the same graph at the same tick count. Both forces default to zero in [0.4.0](CHANGELOG.md).
-
-A missing edge calls for a different check. Inspect the input graph and its identifiers before adjusting the layout. [WasmVOWL](https://github.com/DreamLab-AI/WasmVOWL) illustrates where a viewer takes over camera framing and rendering.
+This crate renders and lays out graphs; it does not own ontology formats. With `--features ngg1`, `vowl_wasm::ngg1` and `NggExplorer` re-export the [`ontomark-ngg1`](https://crates.io/crates/ontomark-ngg1) codec from [Ontomark](https://github.com/DreamLab-AI/ontomark).
 
 ## Attribution
 
@@ -46,7 +37,7 @@ This crate is not affiliated with or endorsed by the WebVOWL project or TIB.
 
 ```toml
 [dependencies]
-vowl-wasm = "0.1"
+vowl-wasm = "0.4"
 ```
 
 From JavaScript, via the published bundle:
@@ -353,6 +344,16 @@ This crate replaces three divergent in-tree copies of `webvowl-wasm`. Migrating:
    1,155-node ontology. The old numbers are available as
    `LayoutConfig::large_graph()`. This affects `WebVowl` only — `NggExplorer`
    and `CsrSimulation` have their own parameters and are unchanged.
+
+## Where vowl-wasm sits in VisionFlow
+
+| Sibling | Relationship |
+|---|---|
+| [Ontomark](https://github.com/DreamLab-AI/ontomark) (`0.17.2`) | Owns the `ontomark-ngg1` binary format re-exported here and the `@dreamlab-ai/ontomark-graph` (`0.4.0`) Canvas renderer |
+| [ontomark-obsidian](https://github.com/DreamLab-AI/ontomark-obsidian) (`0.9.0`) | Embeds `vowl-wasm 0.4.0` inside Obsidian for live ontology graph layout with collision and component gravity |
+| [Vellum](https://github.com/DreamLab-AI/vellum-markdown-editor) (`0.6.0`) | Embeds `vowl-wasm 0.4.0` in VS Code to lay out the Markdown Note Graph |
+| [WasmVOWL](https://github.com/DreamLab-AI/WasmVOWL) & [knowledgeGraph](https://github.com/DreamLab-AI/knowledgeGraph) | Standalone React reference viewer and [narrativegoldmine.com/graph/](https://narrativegoldmine.com/graph/) explorer consuming `@dreamlab-ai/vowl-wasm 0.4.0` |
+| [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) | Ecosystem canon and compatibility records |
 
 ## Licence
 
